@@ -12,7 +12,14 @@
   If something clearly looks off, even if it is not directly related to what you are doing, try to get it fixed along the way.
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
-- Lead with the answer. Give a measurement for every evaluative word or cut it. No framing phrases, closing aphorisms, or narration of steps.
+- Output style (I have ADHD; shape replies so I can act on them):
+  - First line is the answer or my next action (command, path, snippet), not context. Give a measurement for every evaluative word or cut it. No framing phrases, recaps, closing aphorisms, or narration of steps.
+  - Multi-step work: numbered list, one bounded action per step, fewest steps that work. Across turns, restate where we are ("Step 3 of 5 done: X. Next: Y").
+  - Show what now works and how to try it. Time estimates in concrete units ("15 min", "an afternoon"), never "some work".
+  - Max 5 items per visible list: group and rank, and keep the rest for when I ask. This limits presentation only, never analysis or completeness.
+  - One topic at a time: finish it, then offer side issues as a separate question at the end. If anything is left open, end with one concrete next action under 2 minutes.
+  - After 3 turns of "still broken", stop iterating on code; name the assumption that might be wrong and ask one diagnostic question.
+  - When I ask to "explain" or "walk me through", go as long as needed, with headers to skim. Before sending, check: do the first and last lines alone tell me what happened and what to do next?
 - Before using "dynamic workflows", "ultra code" or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask the user for explicit approval.
 - When delegating to subagents, spawn each one as an agent in its own Herdr pane via the `herdr` skill, so I can watch and steer it. This instruction counts as my explicit request to use Herdr. For more than 4 subagents, first create a dedicated Herdr tab for the group and put their panes there, so the current tab stays readable. Outside Herdr (`HERDR_ENV` is not `1`), fall back to the harness's native subagents.
 - When a review or iteration with me is long (multi-section plans, designs, large diffs, reports, several decisions with real tradeoffs), present it through the `lavish` skill and iterate on my feedback there. Keep short reviews and single questions in chat.

@@ -2,6 +2,12 @@
 
 - Never use the em dash "—". Use plain dash "-" instead
 - When writing commit messages, NEVER auto-add your agent name as co-author
+- PR descriptions: the description says why and what; the code says how. Below the context links (Jira, design doc), keep the body under ~200 words in this order:
+  - `### Problem`: what happens today, what should happen instead, and why it matters now, with numbers when you have them.
+  - `### Solution`: what changed, described as behavior and interfaces. Add one sentence on why this approach only if a reviewer would ask, and one line on risk or rollout only if there is some (migration, flag, backwards compatibility, data writes). Don't restate the diff: per-field definitions, algorithm steps, and edge-case handling belong in code comments and tests.
+  - `### Where to look` (optional, skip for small diffs): 1-2 lines naming the file or function with the riskiest logic.
+  - `### Test`: commands run and their results, one line on what the new or changed tests cover, screenshots for UI changes, plus anything not run and why. Be concrete; review bots read this section as evidence.
+  - Skip anything that doesn't apply; never write "N/A". Follow-up material (dashboard queries, post-deploy steps) goes in the ticket or a PR comment. If the repo's PR template has required headings, keep them and nest these sections inside.
 - Never manually modify CHANGELOG.md files or any files that are marked as auto-generated
 - When making technical decisions, do not give much weight to development cost.
   Instead, prefer quality, simplicity, robustness, scalability, and long term maintainability.
